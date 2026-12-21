@@ -9,7 +9,7 @@ window.ASSETS = {
     bgm: "assets/bgm/title.mp3"
   },
 
-  // 立繪（透明背景 PNG／WebP）。合作主播的檔案還沒到之前，自動用 charFallback 暫代。
+  // 立繪（透明背景 PNG／WebP）。目前遊戲只顯示凜的立繪；其他角色說話時不出現立繪。
   charFallback: "assets/char/_rin_temp.webp",
   standCrop: 0.64,   // 立繪只顯示上面 64%（約到腰部＝半身）；想多露一點就調大，最多 1
   char: {

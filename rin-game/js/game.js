@@ -195,19 +195,17 @@
 
   // ---------- 遊戲進行 ----------
 
+  // 立繪只顯示凜；其他角色說話時不出現立繪（只看對話框上的名字）
   function setStand(who) {
     const el = $("stand");
     if (!who) { el.classList.add("dim"); return; }
-    el.classList.remove("dim");
+    if (who !== "rin") { el.classList.add("away"); el.classList.remove("dim"); return; }
+    el.classList.remove("dim", "away");
     if (el.dataset.who === who) return;
     el.dataset.who = who;
     const ch = S.characters[who] || {}; el.style.setProperty("--c", ch.color || "#fff");
-    const src = A.char[who];
-    hasImg(src).then(ok => {
-      if (el.dataset.who !== who) return;
-      el.innerHTML = `<img src="${ok ? src : A.charFallback}" alt="${ch.name || ""}">${!ok && who !== "rin" ? `<span class="temp-tag">${ch.name}（暫代立繪）</span>` : ""}`;
-      el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
-    });
+    el.innerHTML = `<img src="${A.char.rin}" alt="${ch.name || ""}">`;
+    el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
   }
 
   function typeLine(name, color, text, narr, noWait) {
@@ -342,7 +340,7 @@
 
   function resetPlay() {
     $("text").textContent = ""; $("nametag").style.display = "none"; $("dialog").classList.remove("on");
-    $("stand").dataset.who = ""; $("stand").innerHTML = ""; $("stand").classList.remove("hide");
+    $("stand").dataset.who = ""; $("stand").innerHTML = ""; $("stand").classList.remove("hide", "away", "dim");
     $("explore-layer").classList.remove("on"); $("explore-bar").classList.remove("on");
     $("choices").className = "choices"; log = []; $("play-scene").classList.remove("contain");
   }

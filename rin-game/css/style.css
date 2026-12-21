@@ -324,3 +324,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .topbar { pointer-events: none; }
 .topbar > * { pointer-events: auto; }
+
+.stand.away { opacity: 0; }
