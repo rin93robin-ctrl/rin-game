@@ -56,7 +56,7 @@
     const portrait = H > W;
     document.querySelectorAll(".scene").forEach(s => {
       // 直式手機探索時：整張背景完整顯示（避免光點跑出畫面）
-      const cr = s.id === "title-scene" ? 1754 / 1241 : R;
+      const cr = s.id === "title-scene" ? 1754 / 1098 : R;
       if (portrait && s.classList.contains("contain")) { const cw = W, ch = W / cr; s.style.width = cw + "px"; s.style.height = ch + "px"; s.style.left = "0px"; s.style.top = Math.max(70, (H - ch) * 0.32) + "px"; }
       // 比 16:9 還寬的螢幕：完整顯示整張圖（兩側用模糊背景補），避免上下被裁掉
       else if (!portrait && s.classList.contains("contain") && W / H > cr) { const ch = H, cw = H * cr; s.style.width = cw + "px"; s.style.height = ch + "px"; s.style.left = (W - cw) / 2 + "px"; s.style.top = "0px"; }
