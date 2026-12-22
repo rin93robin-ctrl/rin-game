@@ -14,7 +14,7 @@ window.Card = (function () {
   async function spiritImage(sp) {
     const art = await load(sp.art);
     if (art) return { img: art, tint: false };
-    const ph = await load(window.ASSETS.spiritPlaceholder.replace("{id}", sp.id));
+    const ph = await load((window.assetUrl || (x => x))(window.ASSETS.spiritPlaceholder.replace("{id}", sp.id)));
     return { img: ph, tint: true };
   }
 

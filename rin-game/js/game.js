@@ -1,5 +1,13 @@
 // 凜界異聞錄 v3｜守護靈結局版 主程式
 (function () {
+  // 素材網址加上內容指紋，避免瀏覽器用到快取的舊圖／舊音樂
+  (function stamp() {
+    const H = window.ASSET_HASH || {};
+    const fix = v => (typeof v === "string" && /^assets\//.test(v) && !v.includes("{id}") && H[v]) ? v + "?h=" + H[v] : v;
+    window.assetUrl = fix;
+    const walk = o => { for (const k in o) { if (typeof o[k] === "string") o[k] = fix(o[k]); else if (o[k] && typeof o[k] === "object") walk(o[k]); } };
+    walk(window.ASSETS); (window.SPIRITS || []).forEach(sp => sp.art = fix(sp.art)); if (window.ROBIN_CARD) window.ROBIN_CARD.art = fix(window.ROBIN_CARD.art);
+  })();
   const S = window.SETTINGS, A = window.ASSETS, SP = window.SPIRITS, ROBIN = window.ROBIN_CARD;
   const ACTS = window.ACTS.slice().sort((a, b) => a.id - b.id);
   const $ = id => document.getElementById(id);
@@ -35,7 +43,7 @@
     for (const lvl of [2, 1]) for (let id = ACTS.length; id >= 1; id--) { const p = pickOf(id, lvl); if (p && tied.includes(p)) return SP.find(x => x.id === p); }
     return SP.find(x => x.id === tied[0]);
   }
-  const silSrc = sp => A.spiritPlaceholder.replace("{id}", sp.id);
+  const silSrc = sp => window.assetUrl(A.spiritPlaceholder.replace("{id}", sp.id));
 
   // ---------- 圖片 ----------
   const imgCache = {};
